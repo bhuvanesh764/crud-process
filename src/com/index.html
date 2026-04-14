@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student CRUD App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.container {
+    width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+button {
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    background: green;
+    color: white;
+    border: none;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #4CAF50;
+    color: white;
+}
+
+.action-btn {
+    cursor: pointer;
+    color: blue;
+    margin: 0 5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Student Management</h1>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="number" id="age" placeholder="Enter Age">
+<input type="text" id="course" placeholder="Enter Course">
+<input type="date" id="date" placeholder="Enter date">
+
+
+<button onclick="addStudent()">Add Student</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Course</th>
+<th>date</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="studentList"></tbody>
+</table>
+
+</div>
+
+<script>
+let students = [];
+let editIndex = -1;
+
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let course = document.getElementById("course").value;
+    let date = document.getElementById("date").value;
+
+
+    if(name === "" || age === "" || course === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if(editIndex === -1) {
+        students.push({name, age, course,date});
+    } else {
+        students[editIndex] = {name, age, course,date};
+        editIndex = -1;
+    }
+
+    clearForm();
+    displayStudents();
+}
+
+function displayStudents() {
+    let list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+        list.innerHTML += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.course}</td>
+            <td>${student.date}</td>
+            <td>
+                <span class="action-btn" onclick="editStudent(${index})">Edit</span>
+                <span class="action-btn" onclick="deleteStudent(${index})">Delete</span>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function editStudent(index) {
+    let student = students[index];
+    document.getElementById("name").value = student.name;
+    document.getElementById("age").value = student.age;
+    document.getElementById("course").value = student.course;
+    document.getElementById("date").value = student.course 
+
+    editIndex = index;
+}
+
+function deleteStudent(index) {
+    students.splice(index, 1);
+    displayStudents();
+}
+
+function clearForm() {
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("course").value = "";
+    document.getElementById("date").value = "";
+    
+}
+</script>
+
+</body>
+</html>
